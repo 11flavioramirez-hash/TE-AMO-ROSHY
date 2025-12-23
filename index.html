@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pregunta Especial</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            margin-top: 20px;
+        }
+
+        .btn a {
+            padding: 10px 20px;
+            margin: 0 10px;
+            text-decoration: none;
+            color: white;
+            background-color: #ff6b6b;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .btn-si {
+            background-color: #4CAF50;
+        }
+
+        .tenor-gif-embed {
+            margin: 20px auto;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 🔥 SECCIÓN QUE APARECE PRIMERO -->
+<div class="container" id="ask-flaca-section">
+    <audio autoplay loop class="hidden">
+        <source src="MUSICA/DRIAN BYE_ME DESPIDO.mp3" type="audio/mpeg">
+        Tu navegador no soporta audio HTML5.
+    </audio>
+
+    <div class="tenor-gif-embed" data-postid="12274813988778769787" data-share-method="host"></div>
+    <h1>¿ROSHYSELA ME PERDONAS? 😏💖</h1>
+    <p>Te Amo Mucho ❤️🥰</p>
+
+    <div class="btn">
+        <a href="#" class="btn-si" onclick="showThanks()">SÍ</a>
+        <a href="#" onclick="backToMain()">NO</a>
+    </div>
+</div>
+
+<!-- SECCIÓN PRINCIPAL -->
+<div class="container hidden" id="main-section">
+    <div class="tenor-gif-embed" data-postid="16181982" data-share-method="host"></div>
+    <h1>ME IMPORTAS Y ME GUSTARÍA CONSTRUIR ALGO JUNTOS 😏💘</h1>
+
+    <div class="btn">
+        <a href="#" class="btn-si" onclick="showThanks()">SÍ</a>
+        <a href="#" id="btn-random">NO</a>
+    </div>
+</div>
+
+<!-- SECCIÓN GRACIAS -->
+<div class="container hidden" id="thanks-section">
+    <div class="tenor-gif-embed" data-postid="12274813988778769787" data-share-method="host"></div>
+    <h1>GRACIAS POR DECIR QUE SÍ 😍</h1>
+    <p>Te Amo Mucho ❤️😘</p>
+
+    <div class="btn">
+        <a href="#" onclick="backToMain()">Volver</a>
+    </div>
+</div>
+
+<!-- SECCIÓN PERDÓN -->
+<div class="container hidden" id="sorry-section">
+    <div class="tenor-gif-embed" data-postid="6109137816603623565" data-share-method="host"></div>
+    <h1>POR FAVOR PERDÓNAME 🥺</h1>
+    <p>Me Haces Tanta Falta 😢💔</p>
+
+    <div class="btn">
+        <a href="#" class="btn-si" onclick="showThanks()">SÍ</a>
+        <a href="#" onclick="showAskFlaca()">NO</a>
+    </div>
+</div>
+
+<script>
+    function showThanks() {
+        hideAll();
+        document.getElementById('thanks-section').classList.remove('hidden');
+    }
+
+    function showSorry() {
+        hideAll();
+        document.getElementById('sorry-section').classList.remove('hidden');
+    }
+
+    function showAskFlaca() {
+        hideAll();
+        document.getElementById('ask-flaca-section').classList.remove('hidden');
+    }
+
+    function backToMain() {
+        hideAll();
+        document.getElementById('main-section').classList.remove('hidden');
+    }
+
+    function hideAll() {
+        document.getElementById('main-section').classList.add('hidden');
+        document.getElementById('thanks-section').classList.add('hidden');
+        document.getElementById('sorry-section').classList.add('hidden');
+        document.getElementById('ask-flaca-section').classList.add('hidden');
+    }
+
+    document.getElementById('btn-random').addEventListener('click', function(e) {
+        e.preventDefault();
+        Math.random() < 0.5 ? showSorry() : showAskFlaca();
+    });
+</script>
+
+<script async src="https://tenor.com/embed.js"></script>
+
+</body>
+</html>
